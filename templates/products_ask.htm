@@ -1,0 +1,34 @@
+<div id="navigation">
+    <TMPL_INCLUDE nav_bar_categories.htm>
+</div>
+
+<div id="inner_full">
+
+    <div id="back-link"><a href="/">Home</a> &raquo; <a href="/products/view/<TMPL_VAR ITEM>.html"><TMPL_VAR TITLE></a></div>
+
+    <br />
+
+    <fieldset id="contacto">
+        <legend>Consultar sobre <b><TMPL_VAR TITLE></b></legend>
+        <form method="post" action="">
+        <input type="hidden" name="sendMessage" value="do" />
+        <input type="hidden" name="item" value="<TMPL_VAR ITEM>" />
+
+        <TMPL_IF ERROR>
+        <p style="color:red">ERROR: El formulario no se ha enviado. Verifique los errores e intente de nuevo:</p>
+        <TMPL_IF NOT_ALLOWED><ul type="disc"><li>No, eso no se puede...</li></ul></TMPL_IF>
+        <TMPL_IF SEND_ERROR><ul type="disc"><li><TMPL_VAR SEND_ERROR></li></ul></TMPL_IF>
+        </TMPL_IF>
+
+        <TMPL_IF SENT><p style="color:green; font-weight:bold;">Muchas gracias por comunicarse con nosotros. Lo contactaremos a la brevedad.</p></TMPL_IF>
+
+        <p><label>Nombre <span style="color:red">* <TMPL_IF MISSING_NAME>Obligatorio</TMPL_IF></span></label> <input type="text" id="Name" name="Name" value="<TMPL_VAR NAME>" /></p>
+        <p><label>Email <span style="color:red">* <TMPL_IF MISSING_EMAIL>Obligatorio</TMPL_IF> <TMPL_IF EMAIL_NOT_VALID>Email inv&aacute;lido</TMPL_IF></span></label> <input type="text" id="Email" name="Email" value="<TMPL_VAR EMAIL>" /></p>
+        <p><label>Tel&eacute;fono</label> <input type="text" id="Phone" name="Phone" value="<TMPL_VAR PHONE>" /></p>
+        <p><label>Consulta <span style="color:red">* <TMPL_IF MISSING_MESSAGE>Obligatorio</TMPL_IF></span></label> <textarea id="Message" name="Message" cols="45" rows="4"><TMPL_VAR MESSAGE></textarea></p>
+        <p><input type="submit" value="Enviar" class="cart-button" /></p>
+
+        </form>
+
+    </fieldset>
+</div>

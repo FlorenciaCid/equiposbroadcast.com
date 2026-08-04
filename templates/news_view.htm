@@ -1,0 +1,37 @@
+<div id="navigation">
+
+    <TMPL_INCLUDE nav_bar_news.htm>
+
+    <TMPL_VAR BANNER_120x60>
+    <TMPL_VAR BANNER_120x240>
+    <TMPL_VAR BANNER_125x125>
+    <TMPL_VAR BANNER_160x600>
+
+</div>
+
+
+<div id="inner_full">
+
+    <TMPL_VAR BANNER_468x60>
+
+    <div id="back-link"><a href="/">Home</a> &raquo; <a href="/news">Noticias</a> <TMPL_VAR NAVIGATION></div>
+
+    <TMPL_IF NOT_FOUND><p>No se encontr&oacute; la noticia seleccionada</p></TMPL_IF>
+
+    <h2><TMPL_VAR TITLE></h2>
+    <p><TMPL_VAR DATE><TMPL_IF AUTHOR> - <TMPL_VAR AUTHOR></TMPL_IF></p>
+
+    <TMPL_IF IMAGE><div style="float:left; width:245px; overflow:hidden;"><TMPL_VAR IMAGE></div></TMPL_IF>
+    <TMPL_VAR TEXT>
+    <div class="clear"></div>
+
+    <TMPL_IF RELATED_NEWS>
+    <p><b>M&aacute;s noticias en <TMPL_VAR CATEGORY></b></p>
+    <TMPL_LOOP RELATED_NEWS>
+    <p>&raquo; <a href="/news/view/<TMPL_VAR ID>.html"><TMPL_VAR TITLE></p>
+    </TMPL_LOOP>
+    </TMPL_IF>
+
+    <TMPL_VAR BANNER_392x72>
+
+</div>

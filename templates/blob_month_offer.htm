@@ -1,0 +1,11 @@
+<TMPL_IF PRODUCTS_MONTH_OFFER>
+<div class="nav-bar">
+    <h2>En oferta</h2>
+    <TMPL_LOOP PRODUCTS_MONTH_OFFER>
+    <TMPL_VAR PHOTO_SIZE_150>
+    <p class="content"><a href="/products/view/<TMPL_VAR ITEM>.html"><TMPL_VAR TITLE></a><br /><TMPL_VAR IMAGE></p>
+    </TMPL_LOOP>
+</div>
+</TMPL_IF>
+
+

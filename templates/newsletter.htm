@@ -1,0 +1,59 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<title><TMPL_VAR SITE></title>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<meta name="author" content="MMGDesigns" />
+<style type="text/css">
+body {font-family:Arial,Helvetica; font-size:11px; background-color:#fff;}
+table {font-family:Arial,Helvetica; font-size:11px; color: #000000; text-align:left;}
+#mailer a {color:#000099; text-decoration:none}
+#mailer a:hover {color:#0033ff; text-decoration:underline}
+</style>
+</head>
+
+<body>
+
+<table width="600" cellpadding="3" cellspacing="0" border="0" align="center" id="mailer" style="border:1px solid black;">
+<tr>
+<td width="50%" style="background-color:#474747; border-right:1px solid black; color:#fff;"><a style="color:#fff; font-weight:bold; font-size:14px;" href="<TMPL_VAR HOME>"><b><TMPL_VAR SITE></b></a><br /><TMPL_VAR TITLE></td>
+<td width="50%" style="text-align:right;" valign="top"><TMPL_VAR INFO_ADDRESS></td>
+</tr>
+<tr><td colspan="2" style="border-top:1px solid black; border-bottom:1px solid black;"><TMPL_VAR HEADER></td></tr>
+
+<TMPL_IF PRODUCTS_FORM>
+<tr><td colspan="2" style="border-top:1px solid black;">
+
+<select name="product" multiple="multiple" style="width:500px;">
+<TMPL_LOOP PRODUCTS_FORM>
+<option value="<TMPL_VAR ID>"><TMPL_VAR ID> - <TMPL_VAR NAME></option>
+</TMPL_LOOP>
+</select>
+</td></tr>
+</TMPL_IF>
+
+<TMPL_IF PRODUCTS>
+
+    <TMPL_LOOP PRODUCTS>
+    <tr><td colspan="2" style="border-bottom:1px solid black;">
+
+    <table width="100%" cellpadding="3" cellspacing="0" border="0">
+    <tr>
+    <td width="80" align="center"><TMPL_VAR IMAGE></td>
+    <td width="400"><a href="<TMPL_VAR HOME>/products/view/<TMPL_VAR ID>.html"><b><TMPL_VAR NAME></b></a><br /><TMPL_VAR SHORTDESC></td>
+    <td width="100" align="right" style="color:blue; font-weight:bold;"><TMPL_VAR CURRENCY>&nbsp;<TMPL_VAR PRICE></td>
+    </tr>
+    </table>
+
+    </td></tr>
+    </TMPL_LOOP>
+
+</TMPL_IF>
+
+<tr><td colspan="2"><TMPL_VAR FOOTER></td></tr>
+<tr><td colspan="2" style="border-top:1px solid black;">Este newsletter es un servicio más de <TMPL_VAR SITE>. Si Ud. no desea recibir más este newsletter en su casilla de correo electrónico, dirigir un mensaje a: <a href="mailto:<TMPL_VAR ADMIN_ADDRESS>"><TMPL_VAR ADMIN_ADDRESS></a> con el título "Remover".</td></tr>
+</table><br />
+
+</body>
+
+</html>

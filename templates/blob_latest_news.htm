@@ -1,0 +1,13 @@
+<TMPL_IF LATEST_NEWS>
+<div class="nav-bar">
+    <h2>Novedades</h2>
+    <ul>
+        <TMPL_LOOP LATEST_NEWS>
+        <TMPL_VAR SELECT_2><TMPL_VAR LINES_2>
+        <li><b><TMPL_VAR TITLE></b><br /><TMPL_VAR SUMMARY> <a href="/news/view/<TMPL_VAR ID>.html">ver&nbsp;nota&nbsp;completa</a></li>
+        </TMPL_LOOP>
+    </ul>
+</div>
+</TMPL_IF>
+
+

@@ -1,0 +1,74 @@
+<TMPL_IF DENIED>
+    <h2>OPERACI&Oacute;N DENEGADA</h2>
+    <p>La operaci&oacute;n no fue autorizada por la siguiente raz&oacute;n:</p>
+    <ul><li><TMPL_VAR DENIED></li></ul>
+
+<TMPL_ELSE>
+    <h2>MUCHAS GRACIAS POR UTILIZAR NUESTROS SERVICIOS</h2>
+    <p>La informaci&oacute;n de su pedido aparece abajo.<br>Por favor, imprima este recibo como comprobante.</p>
+
+    <div class="cart-view">
+        <p class="header"></p>
+
+        <div class="content">
+
+            <p>Datos de entrega:</p>
+            <p><TMPL_VAR FNAME> <TMPL_VAR LNAME><br /><TMPL_VAR ADDRESS><br />(<TMPL_VAR POSTALCODE>) <TMPL_VAR NEIGHBORDESCRIP><br /><TMPL_VAR STATEDESCRIP><br /><TMPL_VAR COUNTRYDESCRIP></p>
+
+            <p class="qty"><b>Cant.</b></p>
+            <p class="product"><b>Item</b></p>
+            <p class="unit-price"><b>Precio</b></p>
+            <p class="total-price"><b>Total</b></p>
+
+            <div class="separator"></div>
+
+            <TMPL_LOOP ORDERS>
+            <p class="qty"><TMPL_VAR QTY></p>
+            <p class="product"><TMPL_VAR DESCRIPTION></p>
+            <p class="unit-price"><TMPL_VAR PRICE></p>
+            <p class="total-price"><span><TMPL_VAR SUBTOTAL></span></p>
+
+            <div class="separator"></div>
+            </TMPL_LOOP>
+
+            <p class="totals-left">SUBTOTAL:</p>
+            <p class="totals-right"><TMPL_VAR CURRENCY> <TMPL_VAR PRIMARY_PRICE></p>
+
+            <TMPL_IF HAVE_TAX>
+            <p class="totals-left">IVA:</p>
+            <p class="totals-right"><TMPL_VAR CURRENCY> <TMPL_VAR TAX_AMOUNT></p>
+            </TMPL_IF>
+
+            <TMPL_IF HAVE_DISCOUNT>
+            <p class="totals-left"><TMPL_VAR PRIMARY_DISCOUNT_STATUS></p>
+            <p class="totals-right"><span style="color:red">-</span><TMPL_VAR CURRENCY>  <TMPL_VAR PRIMARY_DISCOUNT></p>
+            </TMPL_IF>
+
+            <TMPL_IF HAVE_SHIPPING>
+            <p class="totals-left"><TMPL_VAR SHIPPING_MESSAGE></p>
+            <p class="totals-right"><TMPL_VAR CURRENCY> <TMPL_VAR SHIPPING_AMOUNT></p>
+            </TMPL_IF>
+
+            <TMPL_IF HAVE_INSURANCE>
+            <p class="totals-left"><TMPL_VAR INSURANCE_MESSAGE></p>
+            <p class="totals-right"><TMPL_VAR CURRENCY> <TMPL_VAR INSURANCE_AMOUNT></p>
+            </TMPL_IF>
+
+            <TMPL_IF ORDERS>
+            <p class="totals-left"><b>TOTAL:</b></p>
+            <p class="totals-right"><span><TMPL_VAR CURRENCY> <TMPL_VAR FINAL_AMOUNT></span></p>
+            </TMPL_IF>
+
+        </div>
+
+        <p class="footer"></p>
+    </div>
+
+    <div class="cart-view">
+        <p>Forma de pago: <TMPL_VAR PAYMENT_TYPE></p>
+        <p>Status: <TMPL_VAR STATUS></p>
+    </div>
+    </form>
+
+    <p>&nbsp;</p>
+</TMPL_IF>

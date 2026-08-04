@@ -1,0 +1,62 @@
+<div id="navigation">
+    <TMPL_INCLUDE nav_bar_categories.htm>
+</div>
+
+<div id="inner_full">
+
+    <h2>Tarifas Nacionales</h2>
+    <blockquote>
+
+
+    <TMPL_LOOP NATIONAL>
+        <h3><TMPL_VAR COMPANY></h3>
+
+        <TMPL_LOOP ZONES>
+            <div style="border-top:1px solid #999999; clear:both;"></div>
+            <div style="float:left; width:300px; overflow:hidden;"><h4><TMPL_VAR ZONE></h4></div>
+            <div style="float:left; width:300px; overflow:hidden;">
+
+            <TMPL_LOOP PRICES>
+                <p style="float:left; width:150px; margin:0; padding:1px;"><TMPL_IF WEIGHT>Hasta <TMPL_VAR WEIGHT> grs.<TMPL_ELSE>...</TMPL_IF></p>
+                <p style="float:left; width:100px; margin:0; padding:1px;"><TMPL_VAR CURRENCY> <TMPL_VAR PRICE></p>
+                <div class="clear"></div>
+
+            </TMPL_LOOP>
+            </div>
+                <div class="clear"></div>
+
+        </TMPL_LOOP>
+        <br />
+    </TMPL_LOOP>
+
+    </blockquote>
+
+    <p>&nbsp;</p>
+
+    <h2>Tarifas Internacionales</h2>
+    <blockquote>
+
+    <TMPL_LOOP INTERNATIONAL>
+        <h3><TMPL_VAR COMPANY></h3>
+
+        <TMPL_LOOP ZONES>
+            <div style="border-top:1px solid #999999; clear:both;"></div>
+            <div style="float:left; width:300px; overflow:hidden;"><h4><TMPL_VAR ZONE></h4></div>
+            <div style="float:left; width:300px; overflow:hidden;">
+
+            <TMPL_LOOP PRICES>
+                <p style="float:left; width:150px; margin:0; padding:1px;"><TMPL_IF WEIGHT>Hasta <TMPL_VAR WEIGHT> grs.<TMPL_ELSE>...</TMPL_IF></p>
+                <p style="float:left; width:100px; margin:0; padding:1px;"><TMPL_VAR CURRENCY> <TMPL_VAR PRICE></p>
+                <div class="clear"></div>
+
+            </TMPL_LOOP>
+            </div>
+            <div class="clear"></div>
+
+        </TMPL_LOOP>
+        <br />
+    </TMPL_LOOP>
+
+    </blockquote>
+
+</div>

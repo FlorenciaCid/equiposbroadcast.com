@@ -1,0 +1,31 @@
+<div id="navigation">
+
+    <TMPL_INCLUDE nav_bar_news.htm>
+
+    <TMPL_VAR BANNER_120x60>
+    <TMPL_VAR BANNER_120x240>
+    <TMPL_VAR BANNER_125x125>
+    <TMPL_VAR BANNER_160x600>
+
+</div>
+
+<div id="inner_full">
+
+    <TMPL_VAR BANNER_468x60>
+
+    <h2><TMPL_VAR CATEGORY></h2>
+
+    <TMPL_LOOP HEADLINES>
+    <div class="news-list">
+        <TMPL_IF IMAGE><p class="img"><TMPL_VAR IMAGE></p></TMPL_IF>
+        <p><a href="/news/view/<TMPL_VAR ID>.html"><TMPL_VAR TITLE></a><br /><TMPL_VAR DATE></p>
+        <p><TMPL_VAR SUMMARY></p>
+    </div>
+    <div class="clear"></div>
+    </TMPL_LOOP>
+
+    <TMPL_IF MORE_HEADLINES><p><a href="/news/category/<TMPL_VAR CATEGORY_ID>.html?moreHeadlines">ver m&aacute;s noticias en <TMPL_VAR CATEGORY></a></p></TMPL_IF>
+
+    <TMPL_VAR BANNER_392x72>
+
+</div>

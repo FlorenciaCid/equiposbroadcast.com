@@ -1,0 +1,15 @@
+<TMPL_LOOP CONFIG><TMPL_VAR NAME="SUBJECT_Consulta en producto"></TMPL_LOOP>
+
+El <TMPL_VAR DATE>
+<TMPL_VAR NAME=NAME> (<TMPL_VAR EMAIL>) envía la siguiente consulta:
+Item: <TMPL_VAR ITEM>
+Producto: <TMPL_VAR TITLE>
+Link al artículo: <TMPL_VAR HOME>/products/view/<TMPL_VAR ITEM>.html
+Nombre: <TMPL_VAR NAME=NAME>
+Email: <TMPL_VAR EMAIL>
+Tel: <TMPL_VAR PHONE>
+
+---------------------------------------------------------------------------
+Consulta:
+<TMPL_VAR MESSAGE>
+--------------------------------------------------------------------------- 

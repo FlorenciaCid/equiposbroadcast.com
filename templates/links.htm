@@ -1,0 +1,19 @@
+<div id="back-link"><a href="/">Home</a> &raquo; <a href="/links">Links de inter&eacute;s</a></div>
+
+<TMPL_VAR BANNER_468x60>
+
+<h2>Links de inter&eacute;s</h2>
+
+<TMPL_LOOP LINKS>
+<h3><TMPL_VAR CATEGORY></h3>
+
+<ul>
+    <TMPL_LOOP CONTENT>
+    <li><TMPL_VAR NAME>: <a href="<TMPL_VAR LINK>" onclick="this.target='_blank'"><TMPL_VAR LINK></a></li>
+    </TMPL_LOOP>
+</ul>
+</TMPL_LOOP>
+
+<p>&nbsp;</p>
+
+<TMPL_VAR BANNER_392x72>

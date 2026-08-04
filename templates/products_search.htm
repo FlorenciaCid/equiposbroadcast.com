@@ -1,0 +1,62 @@
+<TMPL_LOOP CONFIG><TMPL_VAR SELECT_PROD_10><TMPL_VAR PHOTO_SIZE_100><TMPL_VAR PRODUCTO_NAME_Nombre><TMPL_VAR PRECIO_NAME_Precio></TMPL_LOOP>
+
+<div id="navigation">
+    <TMPL_INCLUDE nav_bar_categories.htm>
+
+    <TMPL_VAR BANNER_120x60>
+    <TMPL_VAR BANNER_120x240>
+    <TMPL_VAR BANNER_125x125>
+    <TMPL_VAR BANNER_160x600>
+</div>
+
+
+<div id="inner_left">
+
+
+    <TMPL_VAR BANNER_468x60>
+
+    <div id="back-link"><a href="/">Home</a> <TMPL_VAR BACK_LINK></div>
+
+    <TMPL_IF CATEGORY_NAVIGATION>
+    <ul id="filters">
+        <TMPL_LOOP CATEGORY_NAVIGATION>
+        <li><TMPL_VAR CAT></li>
+        </TMPL_LOOP>
+        <div class="clear"></div>
+    </ul>
+    </TMPL_IF>
+
+
+    <TMPL_IF NOT_FOUND>
+    <p><b>No se han encontrado productos con esas caracter&iacute;sticas.</b></p>
+    </TMPL_IF>
+
+    <TMPL_IF SEARCH>
+    <div class="blob-home-products">
+        <h2>Nuestros productos</h2>
+        <div class="content">
+
+            <TMPL_IF LINKS><div class="links"><TMPL_VAR LINKS></div></TMPL_IF>
+
+            <TMPL_LOOP SEARCH>
+            <p class="img"><TMPL_VAR IMAGE></p>
+            <p class="title"><span><TMPL_VAR TITLE></span><br /><TMPL_VAR DESCRIPTION></p>
+            <TMPL_IF STOCK><p class="price"><span><TMPL_VAR CURRENCY>&nbsp;<TMPL_VAR PRICE></span></p></TMPL_IF>
+            <div class="separator"></div>
+            </TMPL_LOOP>
+
+            <TMPL_IF LINKS><div class="links"><TMPL_VAR LINKS></div></TMPL_IF>
+
+        </div>
+        <p class="footer"></p>
+    </div>
+    </TMPL_IF>
+
+    <TMPL_VAR BANNER_392x72>
+
+
+</div>
+
+<div id="inner_right">
+    <TMPL_INCLUDE blob_other_products.htm>
+</div>

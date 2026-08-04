@@ -1,0 +1,75 @@
+<TMPL_IF API_2CO>
+<form name="gateway" action="https://www.2checkout.com/checkout/spurchase" method="post">
+<input type="hidden" name="x_login" value="<TMPL_VAR API_2CO>" />
+<input type="hidden" name="x_amount" value="<TMPL_VAR API_AMOUNT>" />
+<input type="hidden" name="x_invoice_num" value="<TMPL_VAR API_INVOICE>" />
+<input type="hidden" name="merchant_order_id" value="<TMPL_VAR API_INVOICE>" />
+<input type="hidden" name="x_order_id" value="<TMPL_VAR API_ORDERID>" />
+<input type="hidden" name="x_First_Name" value="<TMPL_VAR API_FNAME>" />
+<input type="hidden" name="x_Last_Name" value="<TMPL_VAR API_LNAME>" />
+<input type="hidden" name="x_Phone" value="<TMPL_VAR API_PHONE>" />
+<input type="hidden" name="x_Email" value="<TMPL_VAR API_EMAIL>" />
+<input type="hidden" name="x_Address" value="<TMPL_VAR API_ADDRESS>" />
+<input type="hidden" name="x_City" value="<TMPL_VAR API_STATE>" />
+<input type="hidden" name="x_State" value="XX" />
+<input type="hidden" name="x_Country" value="<TMPL_VAR API_COUNTRY>" />
+<input type="hidden" name="x_Ship_To_First_Name" value="<TMPL_VAR API_FNAME>" />
+<input type="hidden" name="x_Ship_To_Last_Name" value="<TMPL_VAR API_LNAME>" />
+<input type="hidden" name="x_Ship_To_Address" value="<TMPL_VAR API_ADDRESS>" />
+<input type="hidden" name="x_Ship_To_City" value="<TMPL_VAR API_CITY>" />
+<input type="hidden" name="x_Ship_To_State" value="<TMPL_VAR API_STATE>" />
+<input type="hidden" name="x_Ship_To_Zip" value="<TMPL_VAR API_POSTALCODE>" />
+<input type="hidden" name="zip" value="<TMPL_VAR API_POSTALCODE>" />
+<input type="hidden" name="x_Ship_To_Country" value="<TMPL_VAR API_COUNTRY>" />
+<input type="hidden" name="lang" value="es_la" />
+<input type="hidden" name="fixed" value="Y" />
+<input type="hidden" name="x_receipt_link_url" value="<TMPL_VAR HOME>/cart/?returnFromApi=2co;cmd=<TMPL_VAR API_CMD>" />
+<input type="hidden" name="returnFromApi" value="1" />
+<input type="submit" value="Continuar" style="display:none;" />
+</form>
+<script>gateway.submit();</script>
+</TMPL_IF>
+
+<TMPL_IF API_PAYPAL>
+<form name="gateway" action="https://www.paypal.com/cgi-bin/webscr" method="post">
+<input type="hidden" name="cmd" value="_xclick" />
+<input type="hidden" name="business" value="<TMPL_VAR API_PAYPAL>" />
+<input type="hidden" name="item_name" value="Pedido <TMPL_VAR API_INVOICE> <TMPL_VAR SITE>" />
+<input type="hidden" name="currency_code" value="USD" />
+<input type="hidden" name="amount" value="<TMPL_VAR API_AMOUNT>" />
+<input type="hidden" name="return" value="<TMPL_VAR HOME>/cart/?returnFromApi=ppal;cmd=<TMPL_VAR API_CMD>" />
+<input type="hidden" name="cancel_return" value="<TMPL_VAR HOME>" />
+<input type="submit" value="Continuar" style="display:none;" />
+</form>
+<script>gateway.submit();</script>
+</TMPL_IF>
+
+<TMPL_IF API_DNML>
+<form name="gateway" action="https://www.dineromail.com/Shop/Shop_Ingreso.asp" method="post">
+<input type="hidden" name="NombreItem" value="Pedido <TMPL_VAR API_INVOICE> <TMPL_VAR SITE>" />
+<input type="hidden" name="TipoMoneda" value="1" />
+<input type="hidden" name="PrecioItem" value="<TMPL_VAR API_AMOUNT>" />
+<input type="hidden" name="E_Comercio" value="<TMPL_VAR API_DNML>" />
+<input type="hidden" name="NroItem" value="-" />
+<input type="hidden" name="DireccionExito" value="<TMPL_VAR HOME>/cart/?returnFromApi=dnml;x_order_id=<TMPL_VAR API_ORDERID>;x_2checked=K;x_invoice_num=<TMPL_VAR API_INVOICE>" />
+<input type="hidden" name="DireccionFracaso" value="<TMPL_VAR HOME>/cart/?returnFromApi=dnml;x_order_id=<TMPL_VAR API_ORDERID>;x_2checked=N;x_invoice_num=<TMPL_VAR API_INVOICE>" />
+<input type="hidden" name="DireccionEnvio" value="0" />
+<input type="hidden" name="Mensaje" value="1" />
+<input type="hidden" name="MediosPago" value="4,5,6,14,15,16,17,18,2,7,13" />
+<input type="submit" value="Continuar" style="display:none;" />
+</form>
+<script>gateway.submit();</script>
+</TMPL_IF>
+
+<TMPL_IF API_DECIDIR>
+<form name="gateway" action="https://sps.decidir.com/sps-ar/Validar" method="get">
+<input type="hidden" name="NROCOMERCIO" value="<TMPL_VAR API_DECIDIR>" />
+<input type="hidden" name="NROOPERACION" value="<TMPL_VAR API_INVOICE>" />
+<input type="hidden" name="MONTO" value="<TMPL_VAR API_AMOUNT>" />
+<input type="hidden" name="CUOTAS" value="1" />
+<input type="hidden" name="MEDIODEPAGO" value="1" />
+<input type="hidden" name="URLDINAMICA" value="<TMPL_VAR HOME>/cart/?returnFromApi=decidir;cmd=<TMPL_VAR API_CMD>" />
+<input type="submit" value="Continuar" />
+</form>
+<!--<script>gateway.submit();</script>-->
+</TMPL_IF>

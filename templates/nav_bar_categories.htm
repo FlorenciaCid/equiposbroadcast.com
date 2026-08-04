@@ -1,0 +1,9 @@
+<div class="nav-bar">
+    <h2>Categor&iacute;as</h2>
+    <ul>
+        <TMPL_LOOP PRODUCTS_CATEGORY_NAV_BAR>
+        <li><a href="/products/category/<TMPL_VAR CATEGORY_ID>-<TMPL_VAR CATEGORY_SEO>.html"><TMPL_VAR CATEGORY></a></li>
+        </TMPL_LOOP>
+    </ul>
+</div>
+

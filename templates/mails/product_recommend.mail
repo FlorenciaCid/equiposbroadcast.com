@@ -1,0 +1,10 @@
+<TMPL_LOOP CONFIG><TMPL_VAR NAME="SUBJECT_NAME le ha enviado este articulo"></TMPL_LOOP>
+
+Estimado <TMPL_VAR RECIPIENT_NAME>,
+<TMPL_VAR SENDER_NAME> le ha enviado el siguiente articulo:
+
+<TMPL_VAR HOME>/products/view/<TMPL_VAR ITEM>.html
+
+Saludos,
+<TMPL_VAR SITE>
+<TMPL_VAR HOME>

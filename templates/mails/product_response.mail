@@ -1,0 +1,11 @@
+<TMPL_LOOP CONFIG><TMPL_VAR NAME="SUBJECT_NAME, recibimos su consulta"></TMPL_LOOP>
+
+Estimado <TMPL_VAR NAME=NAME>,
+Este email es para informarle que recibimos su consulta sobre el producto <TMPL_VAR TITLE>.
+Muchas gracias por comunicarse con nosotros. Le responderemos a la brevedad.
+
+Saludos,
+<TMPL_VAR SITE>
+<TMPL_VAR HOME>
+
+--------------------------------------------------------------------------- 

@@ -1,0 +1,69 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+<title><TMPL_VAR PAGE_TITLE></title>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<meta name="author" content="MMGDesigns" />
+<meta name="description" content="<TMPL_VAR PAGE_DESCRIPTION>" />
+<meta name="keywords" content="<TMPL_VAR PAGE_KEYWORDS>" />
+<!--template 018-->
+<link href="/estilos/style.css" rel="stylesheet" type="text/css" />
+</head>
+
+<body>
+
+<div id="container">
+    <div id="header">
+       <!--h1><span><TMPL_VAR SITE></span><a href="/"><img src="/logos/<TMPL_VAR PAGE_LOGO>" alt="<TMPL_VAR SITE>" title="<TMPL_VAR SITE>" /></a></h1-->
+       <!--div class="info-cart">
+           <p>Carrito<br /><a href="/cart"><TMPL_VAR CART_CONTENTS_PROD> art&iacute;culos</a></p>
+       </div-->
+
+    </div>
+    <div class="clear"></div>
+
+
+    <form method="post" action="/products/search">
+    <ul class="menu">
+        <li class="first"></li>
+        <li><a title="Home" href="/">Home</a></li>
+        <li><a title="La empresa" href="/about">La empresa</a></li>
+        <li><a title="Productos" href="/products">Productos</a></li>
+        <li><a title="Novedades" href="/news">Novedades</a></li>
+        <li><a title="Mi Cuenta" href="/account">Mi Cuenta</a></li>
+        <li><a title="Cont&aacute;ctenos" href="/contact">Cont&aacute;ctenos</a></li>
+        <li class="searchbox"><input type="text" name="keywords" id="keywords" size="15" /> <input type="submit" value="Buscar" /></li>
+        <li class="last"></li>
+    </ul>
+    </form>
+
+    <div class="clear"></div>
+
+    <!--Begin Input-->
+    <TMPL_VAR INPUT>
+    <!--End Input-->
+
+    <div class="clear"></div>
+
+    <div id="footer">
+        <p>Copyright &copy; <TMPL_VAR YEAR> <TMPL_VAR SITE>. Todos los derechos reservados.</p>
+        <p>Dise&ntilde;o y programaci&oacute;n: <a href="http://www.mmgdesigns.com.ar/" onclick="this.target='_blank'">MMG Designs</a></p>
+    </div>
+</div>
+<div id="bottom"></div>
+
+<TMPL_IF GOOGLE_ANALITICS>
+<script type="text/javascript">
+var gaJsHost = (("https:" == document.location.protocol) ? "https://ssl." : "http://www.");
+document.write(unescape("%3Cscript src='" + gaJsHost + "google-analytics.com/ga.js'
+type='text/javascript'%3E%3C/script%3E"));
+</script>
+<script type="text/javascript">
+try {
+var pageTracker = _gat._getTracker("<TMPL_VAR GOOGLE_ANALITICS>");
+pageTracker._trackPageview();
+} catch(err) {}
+</script>
+</TMPL_IF>
+</body>
+</html>

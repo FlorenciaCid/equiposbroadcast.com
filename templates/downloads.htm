@@ -1,0 +1,14 @@
+<div id="back-link"><a href="/">Home</a> &raquo; <a href="/downloads">Downloads</a></div>
+
+<TMPL_VAR BANNER_468x60>
+
+<h2>Downloads</h2><br />
+
+<TMPL_LOOP DOWNLOADS>
+<p style="float:left; width:250px; overflow:hidden;"><TMPL_VAR NAME></p>
+<p style="float:left; width:50px; overflow:hidden;"><a href="<TMPL_VAR LINK>" onclick="this.target='_blank'"><img src="/imagenes/document-save.gif" title="Descargar" alt="Descargar" /></a></p>
+<p class="clear" style="width:350px; border-bottom:1px dotted black;"></p>
+</TMPL_LOOP>
+<p>&nbsp;</p>
+
+<TMPL_VAR BANNER_392x72>

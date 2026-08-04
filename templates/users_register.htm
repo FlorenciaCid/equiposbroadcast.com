@@ -1,0 +1,35 @@
+<TMPL_IF REGISTERED>
+<h3>Muchas gracias por registrarse !!!</h3>
+<p>Para ingresar a su cuenta y cambiar sus preferencias, por favor <a href="/account">ingrese aqu&iacute;</a></p>
+</TMPL_IF>
+
+<TMPL_UNLESS REGISTERED>
+<script type="text/javascript" src="/js/mmg.js"></script>
+<form method="post" action="/users/register">
+
+<fieldset class="cart-user-form" style="margin:auto;">
+    <input type="hidden" name="doRegister" value="1" />
+
+    <TMPL_UNLESS USER_EXISTS><legend>Si desea recibir novedades sobre nuestros productos y servicios, por favor complete el siguiente formulario:</legend></TMPL_UNLESS>
+    <TMPL_IF USER_EXISTS><p><span style="color:red; font-weight:bold;">Usted ya se encuentra registrado.</span><br />Si desea ingresar a su cuenta, haga <a href="/account">click aqu&iacute;</a></p></TMPL_IF>
+
+    <p><label>Nombre <span>* <TMPL_IF MISSING_FNAME>Obligatorio</TMPL_IF></span></label> <input type="text" id="FNAME" name="FNAME" value="<TMPL_VAR FNAME>" size="30" /></p>
+    <p><label>Apellido <span>* <TMPL_IF MISSING_LNAME>Obligatorio</TMPL_IF></span></label> <input type="text" id="LNAME" name="LNAME" value="<TMPL_VAR LNAME>" size="30" /></p>
+    <p><label>Empresa <TMPL_IF MISSING_COMPANY>Obligatorio</TMPL_IF></label> <input type="text" id="COMPANY" name="COMPANY" value="<TMPL_VAR COMPANY>" size="30" /></p>
+    <p><label>Tel&eacute;fono <TMPL_IF MISSING_PHONE>Obligatorio</TMPL_IF></label> <input type="text" id="PHONE" name="PHONE" value="<TMPL_VAR PHONE>" size="20" /></p>
+    <p><label>Email <span>* <TMPL_IF MISSING_EMAIL>Obligatorio</TMPL_IF></span></label> <input type="text" id="EMAIL" name="EMAIL" value="<TMPL_VAR EMAIL>" size="30" /></p>
+    <p><span>Si desea poder cambiar sus preferencias, ingrese una contrase&ntilde;a a continuaci&oacute;n (entre 4 y 20 caracteres)</span></p>
+    <p><label>Contrase&ntilde;a</label> <input type="password" id="PASSWD" name="PASSWD" value="<TMPL_VAR PASSWD>" size="20" /><TMPL_IF MISSING_PASSWD><span>Contrase&ntilde;a Incorrecta</span></TMPL_IF></p>
+
+</fieldset>
+
+<fieldset class="cart-user-form" style="margin:auto;">    
+    <h4>Enviarme informaci&oacute;n referida a los siguientes temas</h4>
+    <TMPL_LOOP INTERESTS>
+    <p style="float:left; width:190px; margin:0; padding:3px; clear:none;"><TMPL_IF SELECTED><input type="checkbox" name="interest" value="<TMPL_VAR ID>" checked="checked" /><TMPL_ELSE><input type="checkbox" name="interest" value="<TMPL_VAR ID>" /></TMPL_IF> <TMPL_VAR NAME></p>
+    </TMPL_LOOP>
+    <p style="text-align:center; padding:20px;"><input type="submit" value="Registrarme" class="cart-button" /></p>
+</fieldset>
+
+</form>
+</TMPL_UNLESS>

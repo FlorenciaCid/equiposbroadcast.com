@@ -1,0 +1,18 @@
+<div class="blob-title">Productos Destacados</div>
+
+<div class="blob-home-products">
+    <h2>Nuestros productos</h2>
+    <div class="content">
+        <TMPL_LOOP PRODUCTS_PROMO>
+        <TMPL_VAR SELECT_3><TMPL_VAR LINES_1><TMPL_VAR PHOTO_SIZE_100>
+
+        <div class="product">
+            <p class="img"><TMPL_VAR IMAGE></p>
+            <p class="title"><span><a href="/products/view/<TMPL_VAR ITEM>.html"><TMPL_VAR NAME></a></span><br /><TMPL_VAR SHORTDESC></p>
+            <p class="price"><span><TMPL_VAR CURRENCY>&nbsp;<TMPL_VAR PRICE></span></p>
+        </div>
+        <TMPL_UNLESS __last__><div class="separator"></div></TMPL_UNLESS>
+        </TMPL_LOOP>
+    </div>
+    <p class="footer"></p>
+</div>

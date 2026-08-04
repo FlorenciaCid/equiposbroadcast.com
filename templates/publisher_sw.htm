@@ -1,0 +1,107 @@
+<TMPL_LOOP CONFIG><TMPL_VAR PHOTO_SIZE_200><TMPL_VAR ADDITIONAL_PHOTO_SIZE_80></TMPL_LOOP>
+
+<table border="0" align="center" cellpadding="0" cellspacing="0" width="800">
+<tr><td>
+<style type="text/css">
+table {font-family:Arial, Helvetica, sans-serif; font-size:11px; color:#44474a; text-align:left;}
+.products_box {width:700px; overflow:hidden; margin-bottom:10px; text-align:left;}
+.products_box p.header {margin:0; padding:10px 0; color:#b9b9b9; text-align:left; font-weight:bold; border-bottom:1px solid #b9b9b9;}
+.techtable {width:600px; border:1px solid #9e9ec3;}
+.techheader {font-weight:bold; background-color:#9e9ec3; color:#fff;}
+.tech-left {border-bottom:1px solid #d9d9d9; background-color:#ededed; width:290px;}
+.tech-right {border-bottom:1px solid #d9d9d9; width:300px;}
+.clear {clear:both;}
+.products_box p.fotos {float:left; width:85px; height:90px; overflow:hidden; margin-right:10px;}
+</style>
+</td></tr>
+</table>
+
+<table border="0" align="center" cellpadding="3" cellspacing="0" width="750" background="<TMPL_VAR HOME>/imagenes/header_bg.gif">
+<tr><td><img src="<TMPL_VAR HOME>/logos/<TMPL_VAR PAGE_LOGO>" border="0" alt=""></td></tr>
+</table>
+
+<table width="750" cellpadding="5" cellspacing="0" border="0" align="center" style="border:1px solid #9e9ec3">
+<tr><td align="center"><br />
+
+    <div class="products_box">
+
+        <div style="float:left; width:244px; height:244px; padding:3px; overflow:hidden; border:1px solid #b9b9b9; text-align:center;"><TMPL_VAR IMAGE></div> 
+
+        <div style="float:right; width:430px; overflow:hidden; text-align:left;">
+            <p style="border-bottom:1px solid #999999; margin:0; margin-bottom:10px; padding:10px 0; color:#000; font-weight:bold; font-size:130%;"><TMPL_VAR NAME></p>
+
+            <div style="width:250px; float:left;">
+                <p style="font-weight:bold; font-size:130%; margin:0; padding:0; padding-bottom:10px;">Precio: <span style="color:#ff6600;"><TMPL_VAR CURRENCY> <TMPL_VAR PRICE></span></p>
+                <p><TMPL_IF SHORTDESC><TMPL_VAR SHORTDESC><br /></TMPL_IF><TMPL_IF PARTNUM>No. de parte: <TMPL_VAR PARTNUM><br /></TMPL_IF><TMPL_IF WARRANTY>Garant&iacute;a: <TMPL_VAR WARRANTY><br /></TMPL_IF><TMPL_IF USED><span style="color:red;">Producto usado</span></TMPL_IF></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="clear"></div>
+
+
+        <TMPL_IF TECHNICAL>
+        <table cellpadding="3" cellspacing="1" class="techtable" align="center">
+        <tr><td colspan="2" class="techheader">FICHA DEL PRODUCTO</td></tr>
+        <TMPL_LOOP TECHNICAL>
+        <tr>
+        <td class="tech-left"><TMPL_VAR TITLE></td>
+        <td class="tech-right"><TMPL_VAR DETAIL></td>
+        </tr>
+        </TMPL_LOOP>
+        </table><br />
+        </TMPL_IF>
+
+        <TMPL_IF DESCRIPTION>
+        <div class="products_box">
+            <p class="header">Descripci&oacute;n</p>
+            <p><TMPL_VAR DESCRIPTION></p>
+        </div>
+        </TMPL_IF>
+
+        <TMPL_IF FOTOS>
+        <div class="products_box">
+            <p class="header">Fotos</p>
+
+            <TMPL_LOOP FOTOS>
+            <p class="fotos"><TMPL_VAR FOTO></p>
+            </TMPL_LOOP>
+
+        </div>
+        </TMPL_IF>
+
+        <TMPL_IF FILES>
+        <div class="products_box">
+            <p class="header">MANUALES Y DRIVERS</p>
+
+            <table>
+            <TMPL_LOOP FILES>
+            <tr>
+            <td style="width:90%;"><TMPL_VAR NAME></td>
+            <td style="width:10%;"><a href="/<TMPL_VAR PATH>/<TMPL_VAR FILE>"><img src="/imagenes/<TMPL_VAR ICON>" alt="<TMPL_VAR NAME>" title="<TMPL_VAR NAME>" /></a></td>
+            </tr>
+            </TMPL_LOOP>
+            </table>
+
+        </div>
+        </TMPL_IF>
+
+
+
+        <TMPL_IF SHIPPING>
+        <div class="products_box">
+            <p class="header">M&eacute;todos de env&iacute;o y pago</p>
+            <p><TMPL_VAR SHIPPING></p>
+        </div>
+        </TMPL_IF>
+
+        <TMPL_IF GENERAL_WARRANTY>
+        <div class="products_box">
+            <p class="header">Garant&iacute;a</p>
+            <p><TMPL_VAR GENERAL_WARRANTY></p>
+        </div>
+        </TMPL_IF>
+
+
+</td></tr>
+</table>

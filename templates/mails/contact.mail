@@ -1,0 +1,9 @@
+<TMPL_LOOP CONFIG><TMPL_VAR NAME="SUBJECT_Consulta en SITE"></TMPL_LOOP>
+
+El <TMPL_VAR DATE>
+<TMPL_VAR NAME=NAME> (<TMPL_VAR NAME=EMAIL>)
+Telefono: <TMPL_VAR PHONE>
+escribió:
+---------------------------------------------------------------------------
+<TMPL_VAR MESSAGE>
+--------------------------------------------------------------------------- 

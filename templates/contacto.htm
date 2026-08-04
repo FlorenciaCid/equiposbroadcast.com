@@ -1,0 +1,38 @@
+<h2>Cont&aacute;ctenos</h2>
+
+<fieldset id="contacto" style="float:left;">
+    <legend>Formulario de contacto</legend>
+    <form method="post" action="">
+    <input type="hidden" name="sendMessage" value="send" />
+
+    <TMPL_IF ERROR>
+    <p style="color:red">ERROR: El formulario no se ha enviado. Verifique los errores e intente de nuevo:</p>
+    <TMPL_IF NOT_ALLOWED><ul type="disc"><li>No, eso no se puede...</li></ul></TMPL_IF>
+    <TMPL_IF SEND_ERROR><ul type="disc"><li><TMPL_VAR SEND_ERROR></li></ul></TMPL_IF>
+    </TMPL_IF>
+
+    <TMPL_IF SENT><p style="color:green; font-weight:bold;">Muchas gracias por comunicarse con nosotros. Lo contactaremos a la brevedad.</p></TMPL_IF>
+
+    <p><label>Nombre <span style="color:red">* <TMPL_IF MISSING_NAME>Obligatorio</TMPL_IF></span></label> <input type="text" id="NAME" name="NAME" value="<TMPL_VAR NAME>" /></p>
+    <p><label>Email <span style="color:red">* <TMPL_IF MISSING_EMAIL>Obligatorio</TMPL_IF> <TMPL_IF EMAIL_NOT_VALID>Email inv&aacute;lido</TMPL_IF></span></label> <input type="text" id="EMAIL" name="EMAIL" value="<TMPL_VAR EMAIL>" /></p>
+    <p><label>Tel&eacute;fono</label> <input type="text" id="PHONE" name="PHONE" value="<TMPL_VAR PHONE>" /></p>
+    <p><label>Mensaje <span style="color:red">* <TMPL_IF MISSING_MESSAGE>Obligatorio</TMPL_IF></span></label> <textarea id="QUESTION" name="QUESTION" cols="45" rows="4"><TMPL_VAR QUESTION></textarea></p>
+    <p><input type="submit" value="Enviar" class="cart-button" /></p>
+
+    </form>
+
+</fieldset>
+
+<div class="nav-bar" style="float:right; width:200px; padding:3px;">
+    <h2>Info de contacto</h2>
+    <p><b>Atenci&oacute;n al cliente:</b><br /><a href="mailto:<TMPL_VAR INFO_ADDRESS>"><TMPL_VAR INFO_ADDRESS></a></p>
+    <p><b>Administraci&oacute;n:</b><br /><a href="mailto:<TMPL_VAR ADMIN_ADDRESS>"><TMPL_VAR ADMIN_ADDRESS></a></p>
+    <p><b>Ventas:</b><br /><a href="mailto:<TMPL_VAR SALES_ADDRESS>"><TMPL_VAR SALES_ADDRESS></a></p>
+    <TMPL_IF MSN><p><img src="/imagenes/msn.gif" border="0" alt="MSN" title="MSN" /> <TMPL_VAR MSN></p></TMPL_IF>
+    <TMPL_IF SKYPE><p><img src="/imagenes/skype.gif" border="0" alt="Skype" title="Skype" /> <TMPL_VAR SKYPE></p></TMPL_IF>
+
+    <TMPL_LOOP SUCURSALES>
+    <p><TMPL_IF SUC_NAME><b><TMPL_VAR SUC_NAME></b><br /></TMPL_IF><TMPL_IF ADDRESS><TMPL_VAR ADDRESS><br /></TMPL_IF><TMPL_IF POSTALCODE>(<TMPL_VAR POSTALCODE>)</TMPL_IF> <TMPL_IF NEIGHBOR><TMPL_VAR NEIGHBOR><br /></TMPL_IF><TMPL_IF STATE><TMPL_VAR STATE><br /></TMPL_IF><TMPL_IF PHONE>Tel: <TMPL_VAR PHONE></TMPL_IF> <TMPL_IF PHONE2> / <TMPL_VAR PHONE2></TMPL_IF><br /><TMPL_IF FAX>Fax: <TMPL_VAR FAX></TMPL_IF><br /></p>
+    </TMPL_LOOP>
+
+</div>

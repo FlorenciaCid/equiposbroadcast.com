@@ -1,0 +1,93 @@
+<div id="navigation">
+    <TMPL_INCLUDE nav_bar_categories.htm>
+</div>
+
+<div id="inner_left">
+
+    <form method="post" action="/cart">
+    <input type="hidden" name="previouspage" value="<TMPL_VAR PREVIOUSPAGE>" />
+    <input type="hidden" name="enterInfo" value="10" />
+
+    <h2>Haga su pedido online</h2>
+
+    <div class="cart-view">
+        <p class="header"></p>
+
+        <div class="content">
+
+            <TMPL_IF HAVE_USER>
+            <p>Datos de entrega: <a href="/cart/?modifyInfo=mod;previouspage=<TMPL_VAR PREVIOUSPAGE>">modificar</a></p>
+            <p><TMPL_VAR FNAME> <TMPL_VAR LNAME><br /><TMPL_VAR ADDRESS><br />(<TMPL_VAR POSTALCODE>) <TMPL_VAR NEIGHBORDESCRIP><br /><TMPL_VAR STATEDESCRIP><br /><TMPL_VAR COUNTRYDESCRIP></p>
+            <div class="separator"></div>
+            </TMPL_IF>
+
+            <p class="qty"><b>Cant.</b></p>
+            <p class="product"><b>Item</b></p>
+            <p class="unit-price"><b>Precio</b></p>
+            <p class="total-price"><b>Total</b></p>
+
+            <div class="separator"></div>
+
+            <TMPL_UNLESS ORDERS><p>No hay productos en su carrito</p></TMPL_UNLESS>
+
+            <TMPL_LOOP ORDERS>
+            <p class="qty"><input type="text" name="qty_<TMPL_VAR NUM>" value="<TMPL_VAR QTY>" size="3" /></p>
+            <p class="product"><TMPL_VAR DESCRIPTION></p>
+            <p class="unit-price"><TMPL_VAR PRICE></p>
+            <p class="total-price"><span><TMPL_VAR SUBTOTAL></span></p>
+
+            <div class="separator"></div>
+            </TMPL_LOOP>
+
+            <TMPL_IF ORDERS>
+            <p class="totals-left">SUBTOTAL:</p>
+            <p class="totals-right"><TMPL_VAR CURRENCY> <TMPL_VAR PRIMARY_PRICE></p>
+            </TMPL_IF>
+
+            <TMPL_IF HAVE_TAX>
+            <p class="totals-left">IVA:</p>
+            <p class="totals-right"><TMPL_VAR CURRENCY> <TMPL_VAR TAX_AMOUNT></p>
+            </TMPL_IF>
+
+            <TMPL_IF HAVE_DISCOUNT>
+            <p class="totals-left"><TMPL_VAR PRIMARY_DISCOUNT_STATUS></p>
+            <p class="totals-right"><span style="color:red">-</span><TMPL_VAR CURRENCY>  <TMPL_VAR PRIMARY_DISCOUNT></p>
+            </TMPL_IF>
+
+            <TMPL_IF HAVE_SHIPPING>
+            <p class="totals-left"><TMPL_VAR SHIPPING_MESSAGE></p>
+            <p class="totals-right"><TMPL_VAR CURRENCY> <TMPL_VAR SHIPPING_AMOUNT></p>
+            </TMPL_IF>
+
+            <TMPL_IF HAVE_INSURANCE>
+            <p class="totals-left"><TMPL_VAR INSURANCE_MESSAGE></p>
+            <p class="totals-right"><TMPL_VAR CURRENCY> <TMPL_VAR INSURANCE_AMOUNT></p>
+            </TMPL_IF>
+
+            <TMPL_IF ORDERS>
+            <p class="totals-left"><b>TOTAL:</b></p>
+            <p class="totals-right"><span><TMPL_VAR CURRENCY> <TMPL_VAR FINAL_AMOUNT></span></p>
+            </TMPL_IF>
+
+
+        </div>
+
+        <p class="footer"></p>
+    </div>
+
+
+    <div class="cart-view">
+        <input type="button" class="cart-button" onclick="window.location='/'" value="Home" /> 
+        <input type="button" class="cart-button" onclick="window.location='<TMPL_VAR PREVIOUSPAGE>'" value="Volver" /> 
+        <TMPL_IF ORDERS>
+        <input type="button" class="cart-button" onclick="window.location='/cart/?emptyCart=1;previouspage=<TMPL_VAR PREVIOUSPAGE>'" value="Vaciar" /> 
+        <input type="submit" id="continue" class="cart-button" value="Continuar" />
+        </TMPL_IF>
+    </div>
+    </form>
+
+</div>
+
+<div id="inner_right">
+
+</div>

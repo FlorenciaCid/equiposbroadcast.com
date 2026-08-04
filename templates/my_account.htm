@@ -1,0 +1,130 @@
+<div id="navigation">
+    <TMPL_IF NAVIGATION><TMPL_INCLUDE nav_bar_account.htm><TMPL_ELSE><TMPL_INCLUDE nav_bar_categories.htm></TMPL_IF>
+</div>
+
+<div id="inner_full">
+
+
+    <TMPL_IF LOGIN>
+    <fieldset class="cart-user-form" id="login">
+        <legend>Ingresar</legend>
+        <form method="post" action="/account">
+
+        <TMPL_IF ERROR><p style="color:red"><TMPL_VAR ERROR></p></TMPL_IF>
+
+        <p><label>Email</label>
+        <input type="text" id="loginUserID" name="loginUserID" value="<TMPL_VAR USERID>" size="25" /></p>
+
+        <p><label>Contrase&ntilde;a</label>
+        <input type="password" id="loginPass" name="loginPass" value="<TMPL_VAR PASSID>" size="25" /></p>
+
+        <p><input type="submit" class="cart-button" value="Ingresar" /></p>
+        <p><a href="/password/recover">Olvid&oacute; su contrase&ntilde;a?</a></p>
+        <p>No est&aacute; registrado? <a href="/users/register">Reg&iacute;strese aqu&iacute;</a></p>
+        </form>
+
+    </fieldset>
+    </TMPL_IF>
+
+
+
+
+    <TMPL_IF WELCOME>
+    <h3>Bienvenido <TMPL_VAR NAME></h3>
+    <h4>Resumen de su cuenta</h4>
+
+    <p><TMPL_IF PENDING_ORDERS><a href="/account?invoices=1">Tiene <TMPL_VAR PENDING_ORDERS> pedidos pendientes de pago.</a><TMPL_ELSE>No tiene pedidos pendientes de pago</TMPL_IF></p>
+    </TMPL_IF>
+
+
+    <TMPL_IF MESSAGE>
+    <h3><TMPL_VAR MESSAGE></h3>
+    </TMPL_IF>
+
+
+    <TMPL_IF INVOICES>
+    <h2>Mis pedidos</h2>
+
+    <table cellpadding="4" cellspacing="1">
+    <tr><td align="center" colspan="7" style="background:#bbbbbb;"><b>Historial de Pedidos</b></td></tr>
+    <tr>
+    <th width="50">Pedido</th>
+    <th width="90">Fecha</th>
+    <th width="25">Det</th>
+    <th width="40">Cant</th>
+    <th width="150">Env&iacute;o</th>
+    <th width="90">Total</th>
+    <th width="180">Status</th>
+    </tr>
+
+    <TMPL_LOOP ORDERS>
+    <tr style="background:#e9eaeb;">
+    <td align="center"><TMPL_VAR INVOICE></td>
+    <td align="center"><TMPL_VAR TIME></td>
+    <td align="center"><a href="/cgi-bin/viewReceipt.pl?viewReceipt=<TMPL_VAR INVOICE>;orderID=<TMPL_VAR ORDERID>" target="_blank">Ver recibo</a></td>
+    <td align="right"><TMPL_VAR PRIMARY_PRODUCTS></td>
+    <td align="center"><TMPL_VAR SHIPPING_MESSAGE></td>
+    <td align="right"><TMPL_VAR FINAL_AMOUNT></td>
+    <td align="center"><TMPL_VAR STATUS></td>
+    </tr>
+    </TMPL_LOOP>
+
+    </table><br />
+    </TMPL_IF>
+
+
+
+
+    <TMPL_IF USER_INFO>
+    <fieldset class="cart-user-form">
+        <script language="javascript" type="text/javascript" src="/js/mmg.js"></script>
+        <form method="post" action="/account">
+        <input type="hidden" name="doUserInfo" value="enter">
+
+        <h2>Mis datos</h2>
+
+        <p><label>Nombre:</label><input type="text" name="FNAME" size="25" value="<TMPL_VAR FNAME>" /><TMPL_IF MISSING_FNAME><img src="/imagenes/cart_missing.gif" alt="" /></TMPL_IF></p>
+        <p><label>Apellido:</label><input type="text" name="LNAME" size="25" value="<TMPL_VAR LNAME>" /><TMPL_IF MISSING_LNAME><img src="/imagenes/cart_missing.gif" alt="" /></TMPL_IF></p>
+        <p><label>Empresa:</label><input type="text" name="COMPANY" size="30" value="<TMPL_VAR COMPANY>" /></p>
+        <p><label>Domicilio:</label><input type="text" name="ADDRESS" size="30" value="<TMPL_VAR ADDRESS>" /><TMPL_IF MISSING_ADDRESS><img src="/imagenes/cart_missing.gif" alt="" /></TMPL_IF></p>
+        <p><label>C.P.</label><input type="text" name="POSTALCODE" size="10" value="<TMPL_VAR POSTALCODE>" /><TMPL_IF MISSING_POSTALCODE><img src="/imagenes/cart_missing.gif" alt="" /></TMPL_IF></p>
+        <p><label>Pa&iacute;s:</label><TMPL_VAR COUNTRYFORM><TMPL_IF MISSING_COUNTRY><img src="/imagenes/cart_missing.gif" alt="" /></TMPL_IF></p>
+        <p><label>Provincia:</label><select id="STATE" name="STATE" onchange="buildCity('STATE','NEIGHBOR');"></select></p>
+        <p><label>Localidad:</label><select id="NEIGHBOR" name="NEIGHBOR"></select> Otra: <input type="text" name="CITY" size="25" value="<TMPL_VAR CITY>" /><TMPL_IF MISSING_CITY><img src="/imagenes/cart_missing.gif" alt="" /></TMPL_IF></p>
+        <p><label>Tel&eacute;fono:</label><input type="text" name="PHONE" size="20" value="<TMPL_VAR PHONE>" /><TMPL_IF MISSING_PHONE><img src="/imagenes/cart_missing.gif" alt="" /></TMPL_IF></p>
+        <p><hr /></p>
+        <p><label>Email:</label><input type="text" name="EMAIL" size="30" value="<TMPL_VAR EMAIL>" /><TMPL_IF MISSING_EMAIL><img src="/imagenes/cart_missing.gif" alt="" /></TMPL_IF></p>
+        <p><label>Contrase&ntilde;a:</label><input type="password" name="PASSWD" size="20" value="<TMPL_VAR PASSWD>" /><TMPL_IF MISSING_PASSWD><img src="/imagenes/cart_missing.gif" alt="" /></TMPL_IF></p>
+        <br />
+        <p><input type="submit" class="cart-button" value="Modificar" /></p>
+
+        <script type="text/javascript">
+        document.getElementById('COUNTRY').value='<TMPL_VAR COUNTRY>';
+        buildStates('COUNTRY','STATE');
+        document.getElementById('STATE').value='<TMPL_VAR STATE>';
+        buildCity('STATE','NEIGHBOR');
+        document.getElementById('NEIGHBOR').value='<TMPL_VAR NEIGHBOR>';
+        </script>
+    </fieldset>
+    </TMPL_IF>
+
+
+    <TMPL_IF PREFERENCES>
+    <h3>Mis preferencias</h3>
+    <form method="post" action="/account">
+    <input type="hidden" name="doPreferences" value="1" />
+    <p>Deseo recibir ocasionalmente informaci&oacute;n acerca de productos y servicios <input type="checkbox" name="mailgroup" value="<TMPL_VAR MAILGROUP>" <TMPL_VAR SELECTED> /></p>
+
+    <div style="width:600px; overflow:hidden;">
+        <h4>Enviarme informaci&oacute;n referida a los siguientes temas</h4>
+        <TMPL_LOOP INTERESTS>
+        <p style="float:left; width:190px; margin:0; padding:3px;"><TMPL_IF SELECTED><input type="checkbox" name="interest" value="<TMPL_VAR ID>" checked="checked" /><TMPL_ELSE><input type="checkbox" name="interest" value="<TMPL_VAR ID>" /></TMPL_IF> <TMPL_VAR NAME></p>
+        </TMPL_LOOP>
+    </div>
+
+    <p><input type="submit" class="cart-button" value="Modificar" /></p>
+    </form>
+    </TMPL_IF>
+
+
+</div>

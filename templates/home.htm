@@ -1,0 +1,30 @@
+<div id="navigation">
+    <TMPL_INCLUDE nav_bar_categories.htm>
+
+    <div class="nav-bar">
+        <h2>Info</h2>
+        <ul>
+            <li><a href="/downloads">Downloads</a></li>
+            <li><a href="/links">Links de Inter&eacute;s</a></li>
+            <TMPL_LOOP PAGES>
+            <li><a title="<TMPL_VAR TITLE>" href="/pages/<TMPL_VAR PAGE>"><TMPL_VAR TITLE></a></li>
+            </TMPL_LOOP>
+            <li><a href="/faq">Preguntas frecuentes</a></li>
+        </ul>
+    </div>
+</div>
+
+<div id="inner_full">
+    <div id="welcome"><p><TMPL_VAR WELCOME_HOME></p></div>
+
+    <div id="inner_left">
+
+        <TMPL_VAR BANNER_468x60>
+        <TMPL_INCLUDE blob_home_products.htm>
+        <TMPL_VAR BANNER_392x72>
+    </div>
+    <div id="inner_right">
+        <TMPL_INCLUDE blob_latest_news.htm>
+    </div>
+</div>
+

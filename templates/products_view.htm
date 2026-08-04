@@ -1,0 +1,190 @@
+<TMPL_LOOP CONFIG><TMPL_VAR PHOTO_SIZE_240><TMPL_VAR ADDITIONAL_PHOTO_SIZE_100></TMPL_LOOP>
+<script type="text/javascript" src="/js/prototype.js"></script>
+<script type="text/javascript" src="/js/scriptaculous.js?load=effects,builder"></script>
+<script type="text/javascript" src="/js/lightbox.js"></script>
+<link href="/css/lightbox.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript">
+    function addToCart(val,link) {
+        document.getElementById('seleccion').innerHTML = 'Seleccionado: ' + val + ' &nbsp;&nbsp;&nbsp; <a href="'+link+'"><img src="/imagenes/addtocart.gif" alt="" /></a>';
+        return false; 
+    }
+</script>
+
+
+<div id="navigation">
+    <TMPL_INCLUDE nav_bar_categories.htm>
+</div>
+
+<div id="inner_left">
+
+    <TMPL_VAR BANNER_468x60>
+
+    <div id="back-link"><a href="/">Home</a> <TMPL_VAR NAVIGATION></div>
+    <div class="clear"></div>
+
+
+    <div class="product-view">
+
+        <div class="image"><a href="/prod_images/<TMPL_VAR IMAGE_NAME>" rel="lightbox[wheel]" title="<TMPL_VAR IMAGE_TITLE>"><img src="/prod_images/<TMPL_VAR IMAGE_NAME>" width="<TMPL_VAR IMAGE_X>" height="<TMPL_VAR IMAGE_Y>" alt="<TMPL_VAR IMAGE_TITLE>" /></a></div> 
+
+        <h2><TMPL_VAR NAME></h2>
+        <p>Item No: <TMPL_VAR ITEM_NO><br /><TMPL_IF SHORTDESC><TMPL_VAR SHORTDESC><br /></TMPL_IF><TMPL_IF PARTNUM>No. de parte: <TMPL_VAR PARTNUM><br /></TMPL_IF><TMPL_IF WARRANTY>Garant&iacute;a: <TMPL_VAR WARRANTY><br /></TMPL_IF><TMPL_IF USED><span style="color:red;">Producto usado</span></TMPL_IF></p>
+        <p class="price"><span><TMPL_IF PRICE><TMPL_VAR CURRENCY> <TMPL_VAR PRICE><TMPL_ELSE>Consultar</TMPL_IF></span></p>
+
+        <TMPL_UNLESS COLORS><TMPL_IF CAN_BUY><p><form method="post" action="/cart"><TMPL_VAR ADDTOCART_HIDDEN><input type="image" src="/imagenes/addtocart.gif" alt="Comprar" title="Comprar" style="border:0;" /></form></p></TMPL_IF></TMPL_UNLESS>
+    </div>
+
+    <div class="clear"></div>
+
+    <TMPL_IF COLORS>
+    <div class="product-view">
+        <h2>Comprar <span id="seleccion" style="float:right; width:450px; margin-right:15px; text-align:right;"></span></h2>
+
+        <table width="100%" cellpadding="3" cellspacing="0" class="table_colors_vert">
+        <TMPL_LOOP COLORS>
+
+        <tr><td>
+
+        <TMPL_IF NAME_COLOR><p><TMPL_VAR NAME_COLOR></p></TMPL_IF>
+
+        <TMPL_LOOP SIZES>
+        <dl> 
+        <TMPL_IF STOCK><dt><TMPL_IF NAME_SIZE><b><TMPL_VAR NAME_SIZE></b>: </TMPL_IF> <a href="#" onclick="return addToCart('<TMPL_VAR NAME_COLOR> <TMPL_VAR NAME_SIZE>','<TMPL_VAR LINK>')"><TMPL_VAR CURRENCY> <TMPL_VAR PRICE></a></dt></TMPL_IF>
+        </dl>
+        </TMPL_LOOP>
+
+        </td></tr>
+
+        </TMPL_LOOP>
+        </table>
+    </div>
+    </TMPL_IF>
+
+
+
+    <TMPL_IF TECHNICAL>
+    <div class="product-view">
+        <h2>Ficha T&eacute;cnica</h2>
+
+        <TMPL_LOOP TECHNICAL>
+        <p class="tech-left"><TMPL_VAR TITLE></p>
+        <p class="tech-right"><TMPL_VAR DETAIL></p>
+        </tr>
+        </TMPL_LOOP>
+
+    </div>
+    <br />
+    </TMPL_IF>
+
+    <TMPL_IF DESCRIPTION>
+    <div class="product-view">
+        <h2>Descripci&oacute;n</h2>
+        <p><TMPL_VAR DESCRIPTION></p>
+    </div>
+    </TMPL_IF>
+
+
+
+    <TMPL_IF FOTOS>
+    <div class="product-view">
+        <h2>Fotos</h2>
+
+        <TMPL_LOOP FOTOS>
+        <p class="fotos"><TMPL_VAR FOTO></p>
+        </TMPL_LOOP>
+
+    </div>
+    </TMPL_IF>
+
+    <div class="clear"></div>
+
+    <TMPL_IF VIDEO>
+    <div class="product-view">
+        <h2>Video</h2>
+        <TMPL_VAR VIDEO>
+    </div>
+    </TMPL_IF>
+
+
+    <TMPL_IF FILES>
+    <div class="product-view">
+        <h2>Manuales y Drivers</h2>
+
+        <table>
+        <TMPL_LOOP FILES>
+        <tr>
+        <td style="width:90%;"><TMPL_VAR NAME></td>
+        <td style="width:10%;"><a href="/<TMPL_VAR PATH>/<TMPL_VAR FILE>"><img src="/imagenes/<TMPL_VAR ICON>" alt="<TMPL_VAR NAME>" title="<TMPL_VAR NAME>" /></a></td>
+        </tr>
+        </TMPL_LOOP>
+        </table>
+
+    </div>
+    </TMPL_IF>
+
+
+    <TMPL_IF SHIPPING>
+    <div class="product-view">
+        <h2>M&eacute;todos de env&iacute;o y pago</h2>
+        <p><TMPL_VAR SHIPPING></p>
+    </div>
+    </TMPL_IF>
+
+    <TMPL_IF GENERAL_WARRANTY>
+    <div class="product-view">
+        <h2>Garant&iacute;a</h2>
+        <p><TMPL_VAR GENERAL_WARRANTY></p>
+    </div>
+    </TMPL_IF>
+
+    <div class="clear"></div>
+    <TMPL_VAR BANNER_392x72>
+
+</div>
+
+<div id="inner_right">
+
+    <div class="nav-bar">
+        <h2>Informaci&oacute;n</h2>
+        <p class="info"><a href="/products/ask/<TMPL_VAR ITEM>.html">Consultar sobre el producto</a></span></p>
+        <p class="info"><a href="/products/recommend/<TMPL_VAR ITEM>.html">Recomendar a un amigo</a></p>
+        <p class="info"><a href="/shipping">Costos de env&iacute;o y pago</a></p>
+    </div>
+
+
+    <TMPL_IF CUOTAS>
+    <div class="nav-bar">
+        <h2>Pago en cuotas</h2>
+        <ul>
+            <TMPL_LOOP CUOTAS>
+            <li><TMPL_VAR QTY> <TMPL_IF SINGLE>pago:<TMPL_ELSE>pagos:</TMPL_IF> <TMPL_VAR CURRENCY><TMPL_VAR CUOTA></li>
+            </TMPL_LOOP>
+        </ul>
+    </div>
+    </TMPL_IF>
+
+
+
+    <TMPL_IF ALSO>
+    <div class="nav-bar">
+        <h2>Vea tambi&eacute;n</h2>
+        <ul>
+            <TMPL_LOOP ALSO>
+            <li><a href="/products/view/<TMPL_VAR ID>.html"><TMPL_VAR NAME></a></li>
+            </TMPL_LOOP>
+        </ul>
+    </div>
+    </TMPL_IF>
+
+    <TMPL_IF RELATED>
+    <div class="nav-bar">
+        <h2>Productos relacionados</h2>
+
+        <TMPL_LOOP RELATED>
+        <p class="content"><a href="/products/view/<TMPL_VAR ID>.html"><TMPL_VAR NAME></a><br /><TMPL_VAR IMAGE></p>
+        </TMPL_LOOP>
+
+    </div>
+    </TMPL_IF>
+
+</div>

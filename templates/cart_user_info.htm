@@ -1,0 +1,68 @@
+<div id="navigation">
+    <TMPL_INCLUDE nav_bar_categories.htm>
+</div>
+
+<div id="inner_full">
+
+    <TMPL_UNLESS HAVE_USER>
+    <fieldset class="cart-user-form">
+        <legend>Si ya compr&oacute; anteriormente, ingrese su email y contrase&ntilde;a</legend>
+        <form method="post" action="/cart">
+        <input type="hidden" name="enterPayment" value="enter" />
+        <input type="hidden" name="previouspage" value="<TMPL_VAR PREVIOUSPAGE>" />
+
+        <TMPL_IF LOGIN_ERROR><p><span>Email y/o Contrase&ntilde;a incorrectos</span></p></TMPL_IF>
+
+        <p><label>Email</label> <input type="text" id="loginUser" name="loginUser" value="<TMPL_VAR LOGINUSER>" size="30" /></p>
+        <p><label>Contrase&ntilde;a</label> <input type="password" id="PASS" name="PASS" value="<TMPL_VAR PASS>" size="30" /></p>
+        <p><input type="submit" class="cart-button" value="Continuar" /></p>
+        </form>
+
+    </fieldset>
+    </TMPL_UNLESS>
+
+    <fieldset class="cart-user-form">
+        <legend><TMPL_IF HAVE_USER>Modificar datos de env&iacute;o<TMPL_ELSE>Si es la primera vez, ingrese sus datos</TMPL_IF></legend>
+
+        <script language="javascript" type="text/javascript" src="/js/mmg.js"></script>
+        <form method="post" action="/cart">
+        <input type="hidden" name="enterPayment" value="enter" />
+        <input type="hidden" name="previouspage" value="<TMPL_VAR PREVIOUSPAGE>" />
+
+        <p><label>Nombre <span>* <TMPL_IF MISSING_FNAME>Obligatorio</TMPL_IF></span></label> <input type="text" id="FNAME" name="FNAME" value="<TMPL_VAR FNAME>" size="30" /></p>
+        <p><label>Apellido <span>* <TMPL_IF MISSING_LNAME>Obligatorio</TMPL_IF></span></label> <input type="text" id="LNAME" name="LNAME" value="<TMPL_VAR LNAME>" size="30" /></p>
+        <p><label>Empresa <TMPL_IF MISSING_COMPANY>Obligatorio</TMPL_IF></label> <input type="text" id="COMPANY" name="COMPANY" value="<TMPL_VAR COMPANY>" size="30" /></p>
+        <p><label>Domicilio <span>* <TMPL_IF MISSING_ADDRESS>Obligatorio</TMPL_IF></span></label> <input type="text" id="ADDRESS" name="ADDRESS" value="<TMPL_VAR ADDRESS>" size="40" /></p>
+        <p><label>C.P. <span>* <TMPL_IF MISSING_POSTALCODE>Obligatorio</TMPL_IF></span></label> <input type="text" id="POSTALCODE" name="POSTALCODE" value="<TMPL_VAR POSTALCODE>" size="10" /></p>
+        <p><label>Pa&iacute;s <span>* <TMPL_IF MISSING_COUNTRY>Obligatorio</TMPL_IF></span></label> <TMPL_VAR COUNTRYFORM></p>
+        <p><label>Provincia <span>* <TMPL_IF MISSING_STATE>Obligatorio</TMPL_IF></span></label> <select id="STATE" name="STATE" onchange="buildCity('STATE','NEIGHBOR');"></select></p>
+        <p><label>Localidad <span>* <TMPL_IF MISSING_CITY>Obligatorio</TMPL_IF></span></label> <select id="NEIGHBOR" name="NEIGHBOR"></select> Otra: <input type="text" name="CITY" size="20" value="<TMPL_VAR CITY>" /></p>
+        <p><label>Email <span>* <TMPL_IF MISSING_EMAIL>Obligatorio</TMPL_IF></span></label> <input type="text" id="EMAIL" name="EMAIL" value="<TMPL_VAR EMAIL>" size="30" /></p>
+        <p><label>Tel&eacute;fono <span>* <TMPL_IF MISSING_PHONE>Obligatorio</TMPL_IF></span></label> <input type="text" id="PHONE" name="PHONE" value="<TMPL_VAR PHONE>" size="20" /></p>
+
+        <p><span>Si desea que el sistema lo recuerde para futuras compras, ingrese una contrase&ntilde;a a continuaci&oacute;n (entre 4 y 20 caracteres)</span></p>
+
+        <p><label>Contrase&ntilde;a</label> <input type="password" id="PASSWD" name="PASSWD" value="<TMPL_VAR PASSWD>" size="20" /><TMPL_IF MISSING_PASSWD><span>Contrase&ntilde;a Incorrecta</span></TMPL_IF></p>
+
+        <p><input type="submit" id="continue" class="cart-button" value="Continuar" /></p>
+
+        </form>
+    </fieldset>
+
+    <script type="text/javascript">
+    document.getElementById('COUNTRY').value='<TMPL_VAR COUNTRY>';
+    buildStates('COUNTRY','STATE');
+    document.getElementById('STATE').value='<TMPL_VAR STATE>';
+    buildCity('STATE','NEIGHBOR');
+    document.getElementById('NEIGHBOR').value='<TMPL_VAR NEIGHBOR>';
+    </script>
+
+    <div class="clear"></div>
+
+    <div class="cart-view">
+        <input type="button" class="cart-button" onclick="window.location='/'" value="Home" /> 
+        <input type="button" class="cart-button" onclick="window.location='<TMPL_VAR PREVIOUSPAGE>'" value="Volver" /> 
+        <input type="button" class="cart-button" onclick="window.location='/cart/?previouspage=<TMPL_VAR PREVIOUSPAGE>'" value="Modificar carrito" /> 
+    </div></form>
+
+</div>
